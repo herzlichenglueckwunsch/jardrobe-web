@@ -5,6 +5,7 @@
 | jardrobe Shop (Original-Upload) | `jardrobe seite.zip` |
 | **juten Tach!** (Arbeitstitel Tagesblatt) – Tages-App (Plan, Notizen, Projekte, Hörbücher/Podcasts, Events) | `tagesblatt/` → Details in [`tagesblatt/README.md`](tagesblatt/README.md) |
 | Dev-Server, Tests | `tools/`, `tests/`, `package.json` |
+| Vorgemerkte Ideen / nächste Schritte | [`VORGEMERKT.md`](VORGEMERKT.md) |
 
 ## Am Rechner weiterarbeiten
 
