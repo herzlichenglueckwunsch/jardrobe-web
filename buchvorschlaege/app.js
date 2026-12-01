@@ -65,7 +65,7 @@
   let Z = lade();
   function speichere() {
     try { localStorage.setItem(KEY, JSON.stringify(Z)); }
-    catch (e) { toast("Speichern im Browser nicht möglich – bitte Export nutzen"); }
+    catch (e) { if (!speichere.gewarnt) { speichere.gewarnt = true; toast("Speichern im Browser hier nicht möglich – Stand mit Export sichern", 4000); } }
   }
 
   /* ---------- Helfer ---------- */
@@ -150,6 +150,7 @@
     }
     return out;
   }
+  let zieheFuerHeute = () => false;
   /** Fehlende Perioden bis heute auffüllen (Rückstand bis max. 30 Perioden), stabil & reproduzierbar */
   function fuelleVerlauf() {
     const { einheit, anzahl } = Z.rhythmus;
@@ -158,9 +159,12 @@
     const letzterEintrag = Z.verlauf[Z.verlauf.length - 1];
     const letzte = letzterEintrag ? letzterEintrag.periode : null;
     // gleiche Periode: nur auffüllen, falls die Anzahl erhöht wurde
-    if (letzte === jetzt && letzterEintrag.ids.length >= soll) return false;
-    const neu = letzte === jetzt ? [] : letzte && letzte[0] === jetzt[0] ? vorherigePerioden(einheit, letzte, 30) : [jetzt];
+    const nichtsZuTun = letzte === jetzt && letzterEintrag.ids.length >= soll;
+    // Erststart: kleiner Rückstand zum Reinkommen, sonst nur verpasste Perioden nachholen
+    const START = { tag: 7, woche: 4, monat: 3 }[einheit] || 7;
+    const neu = letzte === jetzt ? [] : letzte && letzte[0] === jetzt[0] ? vorherigePerioden(einheit, letzte, 30) : !letzte ? vorherigePerioden(einheit, null, START) : [jetzt];
     const gezeigt = new Set(Z.verlauf.flatMap((v) => v.ids));
+    const zeigerVorher = Z.zeiger;
     for (const id of Object.keys(Z.status)) if (Z.status[id] === "spaeter") gezeigt.delete(id);
     const ziehe = (p, n) => {
       const pool = DATEN.buecher.filter((b) => buchAktiv(b) && !gezeigt.has(b.id) && !["gelesen", "kein_interesse"].includes(Z.status[b.id]));
@@ -169,7 +173,15 @@
       ids.forEach((id) => { gezeigt.add(id); if (Z.status[id] === "spaeter") delete Z.status[id]; });
       return ids;
     };
+    zieheFuerHeute = () => {
+      const l = Z.verlauf[Z.verlauf.length - 1];
+      const ids = ziehe(jetzt, 1);
+      if (!ids.length) return false;
+      if (l && l.periode === jetzt) l.ids.push(...ids); else Z.verlauf.push({ periode: jetzt, ids });
+      return true;
+    };
     if (letzte === jetzt) letzterEintrag.ids.push(...ziehe(jetzt, soll - letzterEintrag.ids.length));
+    if (nichtsZuTun) { Z.zeiger = zeigerVorher; return false; }
     for (const p of neu) Z.verlauf.push({ periode: p, ids: ziehe(p, soll) });
     Z.zeiger = null;
     speichere();
@@ -256,7 +268,7 @@
       <div class="navi">
         <button class="bt" data-akt="zurueck" ${Z.zeiger === 0 ? "disabled" : ""} aria-label="Älterer Vorschlag">‹ älter</button>
         <span class="wo">${Z.zeiger + 1} / ${a.length} · ${Z.rhythmus.anzahl} pro ${einheit}<br>wischen oder ← → </span>
-        <button class="bt" data-akt="vor" ${Z.zeiger === a.length - 1 ? "disabled" : ""} aria-label="Neuerer Vorschlag">neuer ›</button>
+        ${Z.zeiger === a.length - 1 ? `<button class="bt" data-akt="vor" aria-label="Nächsten Vorschlag vorziehen">noch einer ›</button>` : `<button class="bt" data-akt="vor" aria-label="Neuerer Vorschlag">neuer ›</button>`}
       </div>
       <div class="buehne" data-buehne>${karteHTML(b, x.periode)}</div>`;
   }
@@ -419,8 +431,13 @@
     $("[data-treffer]").textContent = `${l.length} von ${DATEN.buecher.length} Büchern`;
   }
   function blaettern(richtung) {
-    const n = archiv().length;
-    const ziel = Math.min(n - 1, Math.max(0, (Z.zeiger ?? n - 1) + richtung));
+    const n = archiv().length, jetzt = Z.zeiger ?? n - 1;
+    if (richtung > 0 && jetzt >= n - 1) {           // am neuesten: nächsten Vorschlag vorziehen
+      if (zieheFuerHeute()) { Z.zeiger = archiv().length - 1; rendern(); toast("Nächster Vorschlag vorgezogen"); }
+      else toast("Alle Bücher sind durch – neue kommen mit der nächsten books.json");
+      return;
+    }
+    const ziel = Math.min(n - 1, Math.max(0, jetzt + richtung));
     if (ziel === Z.zeiger) return;
     Z.zeiger = ziel; rendern();
   }

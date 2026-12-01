@@ -31,12 +31,16 @@ fs.writeFileSync(path.join(tmp, 'test-books.json'), JSON.stringify(testDaten));
   p.on('console', (m) => { if (m.type() === 'error') fehler.push('console: ' + m.text()); });
   p.on('dialog', (d) => d.accept(d.type() === 'prompt' ? 'Meine Liste' : undefined));
   const step = async (n, fn) => { try { await fn(); console.log('✓', n); } catch (e) { console.log('✗', n, '-', e.message.split('\n')[0]); fehler.push(n); } };
+  // echte Touch-Ereignisse wie am Handy; oben auf der Karte (Knöpfe nehmen Wischen absichtlich nicht an)
+  let cdp, wisch;
   const geh = async (r) => { await p.evaluate((h) => { location.hash = h; }, r); await p.waitForTimeout(150); };
 
   await p.goto(URL_); await p.waitForSelector('.karte');
   await step('Startet offline per file:// mit Vorschlag und Demo-Hinweis', async () => {
     if (!(await p.isVisible('[data-demo]'))) throw new Error('Demo-Hinweis fehlt');
     if ((await p.$$('.karte')).length !== 1) throw new Error('nicht genau 1 Karte');
+    const wo = await p.textContent('.navi .wo');
+    if (!wo.startsWith('7 / 7')) throw new Error('Erststart sollte 7 Tage Rückstand haben: ' + wo);
   });
   await step('Rückstand: verpasste Tage werden nachgeholt', async () => {
     await p.evaluate(() => {
@@ -53,9 +57,8 @@ fs.writeFileSync(path.join(tmp, 'test-books.json'), JSON.stringify(testDaten));
     const t0 = await p.textContent('.titel');
     await p.keyboard.press('ArrowLeft'); const t1 = await p.textContent('.titel');
     if (t0 === t1 || !(await p.textContent('.navi .wo')).startsWith('4 / 5')) throw new Error('Pfeil links');
-    // echte Touch-Ereignisse wie am Handy; oben auf der Karte (Knöpfe nehmen Wischen absichtlich nicht an)
-    const cdp = await ctx.newCDPSession(p);
-    const wisch = async (von, bis) => {
+    cdp = await ctx.newCDPSession(p);
+    wisch = async (von, bis) => {
       const box = await p.locator('.karte').boundingBox(), y = box.y + 30;
       const t = (type, x) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
       await t('touchStart', box.x + von); for (let i = 1; i <= 8; i++) await t('touchMove', box.x + von + ((bis - von) * i) / 8); await t('touchEnd');
@@ -66,10 +69,19 @@ fs.writeFileSync(path.join(tmp, 'test-books.json'), JSON.stringify(testDaten));
     await wisch(300, 40);
     if (!(await p.textContent('.navi .wo')).startsWith('4 / 5')) throw new Error('Wischen nach links = neuer');
   });
+  await step('Am neuesten Vorschlag: Weiterwischen zieht den nächsten vor', async () => {
+    await p.keyboard.press('ArrowRight'); // zurück zum neuesten (5/5)
+    if (!(await p.textContent('.navi .wo')).startsWith('5 / 5')) throw new Error('nicht am Ende');
+    await wisch(300, 40);
+    if (!(await p.textContent('.navi .wo')).startsWith('6 / 6')) throw new Error('Wischen am Ende zieht nicht vor');
+    await p.click('[data-akt="vor"]');
+    if (!(await p.textContent('.navi .wo')).startsWith('7 / 7')) throw new Error('Knopf noch einer');
+  });
   await step('Anzahl pro Tag erhöhen füllt heute auf', async () => {
     await geh('einstellungen'); await p.fill('[data-set="anzahl"]', '3'); await p.press('[data-set="anzahl"]', 'Tab');
+    await p.fill('[data-set="anzahl"]', '4'); await p.press('[data-set="anzahl"]', 'Tab');
     await geh('vorschlag'); const wo = await p.textContent('.navi .wo');
-    if (!wo.startsWith('7 / 7')) throw new Error(wo);
+    if (!wo.startsWith('8 / 8')) throw new Error('heute 3 -> 4 erwartet 8 gesamt: ' + wo);
   });
   let titel = '';
   await step('Karte: vormerken, gelesen, in neue Liste', async () => {
