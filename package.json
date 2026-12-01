@@ -8,6 +8,8 @@
     "test": "node tests/logic.test.mjs",
     "test:browser": "node tests/browser.test.cjs",
     "test:sync": "node tests/sync.test.cjs",
+    "test:buch": "node tools/buecher-daten.mjs && node tests/buch.test.cjs",
+    "buch:einzeldatei": "node tools/buch-einzeldatei.mjs",
     "zip": "cd tagesblatt && zip -qr ../tagesblatt-upload.zip . -x '*.DS_Store' && echo 'tagesblatt-upload.zip erstellt'"
   },
   "devDependencies": {

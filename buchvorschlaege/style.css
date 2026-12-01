@@ -1,0 +1,126 @@
+/* =====================================================================
+   BUCHVORSCHLÄGE – Look wie juutentach (ausjestellt): Tagesverlauf als
+   Hintergrund, schwarze Tafeln mit Verlaufsrahmen, Janz + Space Mono.
+   Alle Schriften lokal (keine CDN-Fonts).
+   ===================================================================== */
+@font-face { font-family: "Janz"; src: url("fonts/janz.woff2") format("woff2"); font-display: swap; unicode-range: U+20-2B, U+2D, U+2F-10FFFF; }
+@font-face { font-family: "Comic Neue"; src: url("fonts/comicneue-700.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Space Mono"; src: url("fonts/spacemono-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Space Mono"; src: url("fonts/spacemono-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+:root {
+  --hand: "Janz", "Comic Neue", "Comic Sans MS", cursive;
+  --mono: "Space Mono", ui-monospace, Menlo, Consolas, monospace;
+  --weiss: #f6f6f6; --grau: #d1d1d1; --strich: #ededed; --muted: #9a9a9a;
+  --grad: linear-gradient(180deg, #009fe3 0%, #000 40%, #e6007e 80%, #3b3a3d 100%);
+  --rahmen: linear-gradient(90deg, #009fe3, #000, #e6007e);
+  --akzent: #36a9e1; --leiste-a: #0071a3; --leiste-b: #a3195b;
+  /* Hörstatus-Farben */
+  --st-album: #3aaa35; --st-hoerbuch: #00a19a; --st-kostenlos: #95c11f; --st-bibliothek: #36a9e1;
+  --st-kauf: #8a8a8a; --st-unklar: #6b6b6b;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: #000; }
+body { font-family: var(--mono); font-size: 14px; line-height: 1.45; color: var(--weiss); background: transparent; min-height: 100vh;
+  padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left)); }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: var(--grad); }
+a { color: var(--akzent); }
+button, input, select, textarea { font: inherit; color: inherit; }
+h1, h2, h3, .hand { font-family: var(--hand); font-weight: 400; line-height: 1.05; }
+
+/* ---------- Kopf ---------- */
+.kopf { background: var(--weiss); color: #000; padding: 8px 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin-bottom: 14px; }
+.marke { font-family: var(--hand); font-size: 30px; color: var(--leiste-a); -webkit-text-stroke: 1px var(--leiste-a); text-decoration: none; }
+.nav { display: flex; flex-wrap: wrap; gap: 2px 12px; }
+.nav a { font-family: var(--hand); font-size: 21px; color: #000; text-decoration: none; padding: 2px 0; }
+.nav a.aktiv { color: var(--leiste-a); text-decoration: underline; text-underline-offset: 4px; }
+.demo-hinweis { background: #000; border: 1px dashed #777; color: var(--grau); padding: 8px 12px; margin-bottom: 14px; font-size: 12.5px; }
+
+/* ---------- Tafeln ---------- */
+.tafel { background: #000; border: 1px solid; border-image: var(--rahmen) 1; padding: 14px 16px; margin-bottom: 16px; }
+.tafel h2 { font-size: 32px; margin-bottom: 8px; }
+.leiste { display: inline-block; background: var(--weiss); color: var(--leiste-a); -webkit-text-stroke: 1px var(--leiste-a); padding: .05em .3em 0; font-family: var(--hand); font-size: clamp(34px, 9vw, 56px); line-height: 1.05; margin-bottom: 12px; }
+.leer { font-family: var(--hand); font-size: 22px; color: #888; padding: 10px 0; }
+.klein { font-size: 12px; color: var(--muted); }
+.raster { display: grid; gap: 16px; }
+@media (min-width: 900px) { .raster.zwei { grid-template-columns: 1fr 1fr; align-items: start; } }
+
+/* ---------- Knöpfe & Felder ---------- */
+.bt { background: #000; color: var(--weiss); border: 1px solid #555; font-family: var(--hand); font-size: 19px; line-height: 1; padding: .35em .6em .3em; cursor: pointer; white-space: nowrap; }
+.bt:hover { color: var(--akzent); }
+.bt.an { background: var(--weiss); color: #000; border-color: var(--weiss); }
+.bt.klein { font-size: 16px; padding: .25em .45em .2em; }
+.bt:disabled { opacity: .4; cursor: default; }
+input[type=text], input[type=search], input[type=number], select { background: #000; border: 1px solid var(--strich); padding: 7px 9px; border-radius: 0; min-width: 0; font-size: 16px; }
+label.feld { display: flex; flex-direction: column; gap: 3px; font-family: var(--hand); font-size: 18px; color: var(--grau); }
+label.feld > * { font-family: var(--mono); font-size: 15px; }
+.reihe { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; }
+.reihe > label.feld { flex: 1 1 150px; }
+:focus-visible { outline: 2px solid var(--weiss); outline-offset: 2px; }
+
+/* ---------- Vorschlagskarte ---------- */
+.buehne { position: relative; touch-action: pan-y; user-select: none; }
+.karte { background: #000; border: 1px solid; border-image: var(--rahmen) 1; padding: 16px; transition: transform .2s ease, opacity .2s; }
+.karte.zieht { transition: none; }
+.karte-kopf { display: grid; grid-template-columns: 96px 1fr; gap: 14px; align-items: start; }
+@media (min-width: 640px) { .karte-kopf { grid-template-columns: 150px 1fr; } }
+.cover { width: 100%; aspect-ratio: 2 / 3; border: 1px solid #555; background: var(--grad); display: flex; align-items: flex-end; padding: 6px; overflow: hidden; }
+.cover img { width: 100%; height: 100%; object-fit: cover; }
+.cover span { font-family: var(--hand); font-size: 15px; line-height: 1; background: var(--weiss); color: #000; padding: 2px 4px; }
+.titel { font-family: var(--hand); font-size: clamp(28px, 7vw, 42px); line-height: 1; }
+.titel-de { font-family: var(--hand); font-size: 20px; color: var(--grau); margin-top: 4px; }
+.meta { color: var(--grau); margin-top: 6px; font-size: 13px; }
+.chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.chip { border: 1px solid #555; padding: 0 6px; font-size: 12px; color: var(--grau); }
+.text { margin-top: 12px; }
+.text p + p { margin-top: 8px; }
+.text b { font-family: var(--hand); font-weight: 400; font-size: 19px; display: block; color: var(--weiss); }
+.empf { margin-top: 12px; border-top: 1px solid #333; padding-top: 10px; }
+.empf li { list-style: none; margin: 4px 0; font-size: 13px; }
+.hoeren { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+.st { font-size: 12px; padding: 2px 7px; border: 1.5px solid currentColor; text-decoration: none; white-space: nowrap; }
+.st-spotify_album { color: var(--st-album); } .st-spotify_hoerbuch { color: var(--st-hoerbuch); }
+.st-kostenlos { color: var(--st-kostenlos); } .st-bibliothek { color: var(--st-bibliothek); }
+.st-kauf, .st-spotify_kauf { color: var(--st-kauf); } .st-unklar { color: var(--st-unklar); border-style: dashed; }
+.st.gratis { background: rgba(58, 170, 53, .15); }
+.aktionen { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px; }
+.navi { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 10px 0; }
+.navi .wo { text-align: center; font-size: 12.5px; color: var(--grau); flex: 1; text-shadow: 0 1px 2px #000; }
+.status-band { display: inline-block; margin-left: 6px; font-size: 12px; background: var(--weiss); color: #000; padding: 0 6px; }
+
+/* ---------- Übersicht ---------- */
+.filter { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.mehr { margin-top: 10px; }
+.mehr summary { cursor: pointer; font-family: var(--hand); font-size: 20px; color: var(--akzent); margin-bottom: 8px; }
+.treffer { margin: 10px 0; color: var(--grau); }
+.gitter { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.zeile { background: var(--grau); color: #000; padding: 8px 10px; display: grid; grid-template-columns: 1fr auto; gap: 4px 8px; cursor: pointer; border: 0; text-align: left; }
+.zeile:hover { background: var(--weiss); }
+.zeile b { font-family: var(--hand); font-weight: 400; font-size: 20px; line-height: 1.05; }
+.zeile small { color: #333; font-size: 12px; grid-column: 1 / -1; }
+.zeile .st { font-size: 11px; align-self: start; }
+.zeile.erledigt b { text-decoration: line-through; color: #555; }
+
+/* ---------- Listen ---------- */
+.liste { margin-bottom: 14px; }
+.liste-kopf { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+.liste-kopf h3 { font-size: 26px; }
+.balken { height: 8px; background: #222; margin: 6px 0 10px; }
+.balken i { display: block; height: 100%; background: var(--st-album); }
+.eintraege { list-style: none; }
+.eintrag { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; background: var(--grau); color: #000; padding: 6px 8px; margin-bottom: 5px; }
+.eintrag.zieh { opacity: .4; }
+.eintrag.ueber { outline: 2px dashed var(--weiss); }
+.eintrag .griff { cursor: grab; font-size: 18px; padding: 0 4px; }
+.eintrag b { font-family: var(--hand); font-weight: 400; font-size: 19px; line-height: 1.05; }
+.eintrag.erledigt b { text-decoration: line-through; color: #555; }
+.eintrag .bt { background: #000; color: var(--weiss); border-color: #000; }
+.statistik { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; }
+.zahl { background: var(--weiss); color: #000; padding: 8px; }
+.zahl b { display: block; font-family: var(--hand); font-weight: 400; font-size: 34px; line-height: 1; }
+
+/* ---------- Toast ---------- */
+.toast { position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); transform: translate(-50%, 30px); opacity: 0; pointer-events: none; background: #000; border: 1px solid; border-image: var(--rahmen) 1; padding: 8px 14px; font-family: var(--hand); font-size: 20px; transition: all .2s; z-index: 10; max-width: calc(100vw - 32px); text-align: center; }
+.toast.an { opacity: 1; transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
