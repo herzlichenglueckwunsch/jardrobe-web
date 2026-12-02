@@ -1,0 +1,181 @@
+{
+  "schema": 1,
+  "erzeugt": "2026-12-01",
+  "demo": true,
+  "hinweis": "Startliste ohne Pipeline-Lauf: alle Empfehlungen sind eigene Vorschläge (Claude), keine Podcast-Nennungen. Hörstatus ungeprüft (unklar). Deutsche Titel/Jahre aus dem Gedächtnis, vor Livegang vom Enricher bestätigen lassen.",
+  "kategorien": ["Ökonomie", "Politik/Theorie", "Geschichte", "Technologie/KI", "Klima", "Soziologie", "Philosophie", "Psychologie", "Wissenschaft", "Belletristik"],
+  "sources": [
+    { "id": "startliste", "name": "Startliste (eigene Vorschläge)", "type": "eigener_vorschlag", "enabled": true, "url": null, "notiz": "Von Claude zusammengestellt, bis die Pipeline echte Quellen liefert." },
+    { "id": "ezra-klein-show", "name": "The Ezra Klein Show (NYT)", "type": "podcast", "enabled": true, "url": null, "notiz": "Noch nicht gesammelt (Phase 1)." },
+    { "id": "nyt-books", "name": "NYT Books (Bestseller & Listen)", "type": "liste", "enabled": false, "url": null, "notiz": "Braucht NYT-API-Key (Phase 1)." },
+    { "id": "die-neuen-zwanziger", "name": "Die neuen Zwanziger", "type": "podcast", "enabled": true, "url": null, "notiz": "Noch nicht gesammelt; Salon ggf. nur über deinen privaten Feed." },
+    { "id": "juutentach-podcasts", "name": "Meine Podcasts aus juutentach", "type": "podcast", "enabled": false, "url": null, "notiz": "Noch nicht gesammelt (Phase 1)." }
+  ],
+  "buecher": [
+    {
+      "id": "piketty-kapital-21-jh",
+      "title": "Capital in the Twenty-First Century", "title_de": "Das Kapital im 21. Jahrhundert", "original_title": "Le Capital au XXIe siècle",
+      "authors": ["Thomas Piketty"], "year": 2013, "year_de": 2014, "isbn": [], "cover": null,
+      "summary": "Wertet Steuer- und Vermögensdaten aus drei Jahrhunderten aus. Kernthese: Liegt die Rendite auf Kapital dauerhaft über dem Wirtschaftswachstum, konzentrieren sich Vermögen immer stärker.",
+      "context": "Zentral für die Ungleichheitsdebatte seit den 2010ern und Ausgangspunkt vieler Vorschläge zur Vermögensbesteuerung.",
+      "categories": ["Ökonomie", "Geschichte"], "tags": ["Ungleichheit", "Vermögen", "Steuern"],
+      "recommendations": [{ "source_id": "startliste", "type": "eigener_vorschlag", "person": "Claude (Startliste)", "episode_title": null, "episode_url": null, "date": "2026-12-01" }],
+      "listen": { "de": [{ "platform": "spotify", "status": "unklar", "url": null, "hours": null, "checked": null }], "en": [{ "platform": "spotify", "status": "unklar", "url": null, "hours": null, "checked": null }] },
+      "confidence": 0.9
+    },
+    {
+      "id": "mazzucato-entrepreneurial-state",
+      "title": "The Entrepreneurial State", "title_de": "Das Kapital des Staates", "original_title": "The Entrepreneurial State",
+      "authors": ["Mariana Mazzucato"], "year": 2013, "year_de": 2014, "isbn": [], "cover": null,
+      "summary": "Zeigt an Beispielen wie Internet, GPS oder Touchscreen, wie viel Grundlagenforschung und Risiko der Staat trägt. Plädiert dafür, öffentliche Investitionen auch an den Gewinnen zu beteiligen.",
+      "context": "Wichtig für die Rückkehr der Industriepolitik und die Idee einer missionsorientierten Wirtschaftspolitik.",
+      "categories": ["Ökonomie", "Politik/Theorie"], "tags": ["Industriepolitik", "Innovation", "Staat"],
+      "recommendations": [{ "source_id": "startliste", "type": "eigener_vorschlag", "person": "Claude (Startliste)", "episode_title": null, "episode_url": null, "date": "2026-12-01" }],
+      "listen": { "de": [{ "platform": "spotify", "status": "unklar", "url": null, "hours": null, "checked": null }], "en": [{ "platform": "spotify", "status": "unklar", "url": null, "hours": null, "checked": null }] },
+      "confidence": 0.8
+    },
+    {
+      "id": "saito-systemsturz",
+      "title": "Slow Down: The Degrowth Manifesto", "title_de": "Systemsturz. Der Sieg der Natur über den Kapitalismus", "original_title": "Hitoshinsei no „Shihonron“",
+      "authors": ["Kohei Saito"], "year": 2020, "year_de": 2023, "isbn": [], "cover": null,
+      "summary": "Liest den späten Marx ökologisch und hält „grünes Wachstum“ für eine Illusion. Schlägt stattdessen einen Postwachstums-Kommunismus mit Gemeingütern und kürzerer Arbeitszeit vor.",
+      "context": "Einer der meistdiskutierten Beiträge der Degrowth-Debatte; in Japan ein Bestseller.",
+      "categories": ["Klima", "Ökonomie", "Politik/Theorie"], "tags": ["Degrowth", "Marx", "Ökologie"],
+      "recommendations": [{ "source_id": "startliste", "type": "eigener_vorschlag", "person": "Claude (Startliste)", "episode_title": null, "episode_url": null, "date": "2026-12-01" }],
+      "listen": { "de": [{ "platform": "spotify", "status": "unklar", "url": null, "hours": null, "checked": null }], "en": [{ "platform": "spotify", "status": "unklar", "url": null, "hours": null, "checked": null }] },
+      "confidence": 0.8
+    },
+    {
+      "id": "graeber-schulden",
+      "title": "Debt: The First 5,000 Years", "title_de": "Schulden. Die ersten 5000 Jahre", "original_title": "Debt: The First 5,000 Years",
+      "authors": ["David Graeber"], "year": 2011, "year_de": 2012, "isbn": [], "cover": null,
+      "summary": "Eine Kulturgeschichte von Schuld, Kredit und Geld. Widerspricht der Lehrbuchgeschichte, Geld sei aus Tauschhandel entstanden, und zeigt, wie Schulden Macht- und Moralvorstellungen prägen.",
+      "context": "Prägend für die Kapitalismuskritik nach der Finanzkrise und das Umfeld von Occupy.",
+      "categories": ["Geschichte", "Ökonomie", "Soziologie"], "tags": ["Geld", "Schulden", "Anthropologie"],
+      "recommendations": [{ "source_id": "startliste", "type": "eigener_vorschlag", "person": "Claude (Startliste)", "episode_title": null, "episode_url": null, "date": "2026-12-01" }],
+      "listen": { "de": [{ "platform": "spotify", "status": "unklar", "url": null, "hours": null, "checked": null }], "en": [{ "platform": "spotify", "status": "unklar", "url": null, "hours": null, "checked": null }] },
+      "confidence": 0.9
+    },
+    {
+      "id": "herrmann-ende-kapitalismus",
+      "title": "Das Ende des Kapitalismus", "title_de": "Das Ende des Kapitalismus", "original_title": "Das Ende des Kapitalismus",
+      "authors": ["Ulrike Herrmann"], "year": 2022, "year_de": 2022, "isbn": [], "cover": null,
+      "summary": "Argumentiert, dass sich Klimaschutz und Wachstum nicht vereinbaren lassen. Als Weg in eine schrumpfende Wirtschaft schlägt sie eine geplante Übergangswirtschaft nach dem Vorbild Großbritanniens im Zweiten Weltkrieg vor.",
+      "context": "Breit diskutierter deutscher Beitrag zur Frage Wachstum vs. Klimaschutz.",
+      "categories": ["Klima", "Ökonomie"], "tags": ["Degrowth", "Klimapolitik"],
+      "recommendations": [{ "source_id": "startliste", "type": "eigener_vorschlag", "person": "Claude (Startliste)", "episode_title": null, "episode_url": null, "date": "2026-12-01" }],
+      "listen": { "de": [{ "platform": "spotify", "status": "unklar", "url": null, "hours": null, "checked": null }], "en": [] },
+      "confidence": 0.9
+    },
+    {
+      "id": "weber-china-schocktherapie",
+      "title": "How China Escaped Shock Therapy", "title_de": "Das Gespenst der Inflation", "original_title": "How China Escaped Shock Therapy",
+      "authors": ["Isabella M. Weber"], "year": 2021, "year_de": 2023, "isbn": [], "cover": null,
+      "summary": "Rekonstruiert die chinesischen Reformdebatten der 1980er Jahre. Erklärt, warum China Preise schrittweise freigab statt per Schocktherapie, und was das für Inflationspolitik heute bedeutet.",
+      "context": "Wurde in der Inflationsdebatte 2022 wichtig (Preisbremsen, Übergewinne).",
+      "categories": ["Ökonomie", "Geschichte"], "tags": ["China", "Inflation", "Preispolitik"],
+      "recommendations": [{ "source_id": "startliste", "type": "eigener_vorschlag", "person": "Claude (Startliste)", "episode_title": null, "episode_url": null, "date": "2026-12-01" }],
+      "listen": { "de": [{ "platform": "spotify", "status": "unklar", "url": null, "hours": null, "checked": null }], "en": [{ "platform": "spotify", "status": "unklar", "url": null, "hours": null, "checked": null }] },
+      "confidence": 0.7
+    },
+    {
+      "id": "fisher-kapitalistischer-realismus",
+      "title": "Capitalist Realism: Is There No Alternative?", "title_de": "Kapitalistischer Realismus ohne Alternative?", "original_title": "Capitalist Realism: Is There No Alternative?",
+      "authors": ["Mark Fisher"], "year": 2009, "year_de": 2013, "isbn": [], "cover": null,
+      "summary": "Kurzer Essay über das verbreitete Gefühl, es sei leichter, sich das Ende der Welt vorzustellen als das Ende des Kapitalismus. Verbindet Popkultur, Bürokratie und psychische Gesundheit.",
+      "context": "Kultbuch der jüngeren Linken, oft als Einstieg in Kulturtheorie empfohlen.",
+      "categories": ["Politik/Theorie", "Philosophie"], "tags": ["Kulturkritik", "Essay"],
+      "recommendations": [{ "source_id": "startliste", "type": "eigener_vorschlag", "person": "Claude (Startliste)", "episode_title": null, "episode_url": null, "date": "2026-12-01" }],
+      "listen": { "de": [{ "platform": "spotify", "status": "unklar", "url": null, "hours": null, "checked": null }], "en": [{ "platform": "spotify", "status": "unklar", "url": null, "hours": null, "checked": null }] },
+      "confidence": 0.8
+    },
+    {
+      "id": "acemoglu-robinson-nationen",
+      "title": "Why Nations Fail", "title_de": "Warum Nationen scheitern", "original_title": "Why Nations Fail",
+      "authors": ["Daron Acemoglu", "James A. Robinson"], "year": 2012, "year_de": 2013, "isbn": [], "cover": null,
+      "summary": "Erklärt Wohlstand und Armut von Ländern mit ihren Institutionen: Inklusive Institutionen fördern Wachstum, extraktive dienen kleinen Eliten. Mit vielen historischen Fallbeispielen.",
+      "context": "Grundlagenwerk der Institutionenökonomik; die Autoren erhielten 2024 (mit Simon Johnson) den Wirtschaftsnobelpreis.",
+      "categories": ["Ökonomie", "Politik/Theorie", "Geschichte"], "tags": ["Institutionen", "Entwicklung"],
+      "recommendations": [{ "source_id": "startliste", "type": "eigener_vorschlag", "person": "Claude (Startliste)", "episode_title": null, "episode_url": null, "date": "2026-12-01" }],
+      "listen": { "de": [{ "platform": "spotify", "status": "unklar", "url": null, "hours": null, "checked": null }], "en": [{ "platform": "spotify", "status": "unklar", "url": null, "hours": null, "checked": null }] },
+      "confidence": 0.9
+    },
+    {
+      "id": "raworth-donut",
+      "title": "Doughnut Economics", "title_de": "Die Donut-Ökonomie", "original_title": "Doughnut Economics",
+      "authors": ["Kate Raworth"], "year": 2017, "year_de": 2018, "isbn": [], "cover": null,
+      "summary": "Ersetzt Wachstum als Ziel durch einen „Donut“: ein sozialer Mindeststandard innen, planetare Grenzen außen. Stellt Grundannahmen der Standardökonomik in sieben Schritten in Frage.",
+      "context": "Wird von Städten (z. B. Amsterdam) als Leitbild genutzt und ist ein Standardtext der Nachhaltigkeitsökonomik.",
+      "categories": ["Ökonomie", "Klima"], "tags": ["Nachhaltigkeit", "Postwachstum"],
+      "recommendations": [{ "source_id": "startliste", "type": "eigener_vorschlag", "person": "Claude (Startliste)", "episode_title": null, "episode_url": null, "date": "2026-12-01" }],
+      "listen": { "de": [{ "platform": "spotify", "status": "unklar", "url": null, "hours": null, "checked": null }], "en": [{ "platform": "spotify", "status": "unklar", "url": null, "hours": null, "checked": null }] },
+      "confidence": 0.9
+    },
+    {
+      "id": "zuboff-ueberwachungskapitalismus",
+      "title": "The Age of Surveillance Capitalism", "title_de": "Das Zeitalter des Überwachungskapitalismus", "original_title": "The Age of Surveillance Capitalism",
+      "authors": ["Shoshana Zuboff"], "year": 2019, "year_de": 2018, "isbn": [], "cover": null,
+      "summary": "Beschreibt, wie Plattformkonzerne Verhaltensdaten als Rohstoff nutzen, um Vorhersagen über Menschen zu verkaufen. Sieht darin eine neue Form des Kapitalismus mit eigener Machtlogik.",
+      "context": "Prägte den Begriff „Überwachungskapitalismus“ in der Debatte um Datenschutz und Plattformregulierung. Die deutsche Ausgabe erschien vor der englischen.",
+      "categories": ["Technologie/KI", "Soziologie", "Ökonomie"], "tags": ["Plattformen", "Daten"],
+      "recommendations": [{ "source_id": "startliste", "type": "eigener_vorschlag", "person": "Claude (Startliste)", "episode_title": null, "episode_url": null, "date": "2026-12-01" }],
+      "listen": { "de": [{ "platform": "spotify", "status": "unklar", "url": null, "hours": null, "checked": null }], "en": [{ "platform": "spotify", "status": "unklar", "url": null, "hours": null, "checked": null }] },
+      "confidence": 0.8
+    },
+    {
+      "id": "klein-entscheidung",
+      "title": "This Changes Everything: Capitalism vs. the Climate", "title_de": "Die Entscheidung. Kapitalismus vs. Klima", "original_title": "This Changes Everything: Capitalism vs. the Climate",
+      "authors": ["Naomi Klein"], "year": 2014, "year_de": 2015, "isbn": [], "cover": null,
+      "summary": "Sieht die Klimakrise als Folge einer deregulierten Wirtschaftsordnung und zugleich als Chance für tiefgreifende soziale Veränderungen. Verbindet Reportage mit politischer Analyse.",
+      "context": "Wichtiger Bezugspunkt der Klimabewegung und der Klimagerechtigkeits-Debatte.",
+      "categories": ["Klima", "Politik/Theorie"], "tags": ["Klimagerechtigkeit"],
+      "recommendations": [{ "source_id": "startliste", "type": "eigener_vorschlag", "person": "Claude (Startliste)", "episode_title": null, "episode_url": null, "date": "2026-12-01" }],
+      "listen": { "de": [{ "platform": "spotify", "status": "unklar", "url": null, "hours": null, "checked": null }], "en": [{ "platform": "spotify", "status": "unklar", "url": null, "hours": null, "checked": null }] },
+      "confidence": 0.8
+    },
+    {
+      "id": "klein-thompson-abundance",
+      "title": "Abundance", "title_de": null, "original_title": "Abundance",
+      "authors": ["Ezra Klein", "Derek Thompson"], "year": 2025, "year_de": null, "isbn": [], "cover": null,
+      "summary": "Kritisiert, dass sich progressive Politik in den USA mit Vorschriften und Verfahren selbst blockiert. Fordert eine Politik, die wieder Wohnungen, Energie und Infrastruktur baut.",
+      "context": "Zentral für die „Abundance“-Debatte über Angebots- und Baupolitik im linksliberalen Spektrum.",
+      "categories": ["Politik/Theorie", "Ökonomie"], "tags": ["Wohnen", "Infrastruktur", "USA"],
+      "recommendations": [{ "source_id": "startliste", "type": "eigener_vorschlag", "person": "Claude (Startliste)", "episode_title": null, "episode_url": null, "date": "2026-12-01" }],
+      "listen": { "de": [], "en": [{ "platform": "spotify", "status": "unklar", "url": null, "hours": null, "checked": null }] },
+      "confidence": 0.8
+    },
+    {
+      "id": "marx-kapital-1",
+      "title": "Capital, Volume I", "title_de": "Das Kapital. Kritik der politischen Ökonomie. Erster Band", "original_title": "Das Kapital. Kritik der politischen Ökonomie. Erster Band",
+      "authors": ["Karl Marx"], "year": 1867, "year_de": 1867, "isbn": [], "cover": null,
+      "summary": "Analysiert Ware, Geld, Mehrwert und Akkumulation als Grundstruktur kapitalistischer Wirtschaft. Verbindet ökonomische Theorie mit der Geschichte der Industrialisierung in England.",
+      "context": "Grundtext der Kritik der politischen Ökonomie; gemeinfrei (frei verfügbare Ausgaben möglich, Hörfassung noch nicht geprüft).",
+      "categories": ["Ökonomie", "Politik/Theorie", "Philosophie"], "tags": ["Klassiker", "Marxismus", "gemeinfrei"],
+      "recommendations": [{ "source_id": "startliste", "type": "eigener_vorschlag", "person": "Claude (Startliste)", "episode_title": null, "episode_url": null, "date": "2026-12-01" }],
+      "listen": { "de": [{ "platform": "spotify", "status": "unklar", "url": null, "hours": null, "checked": null }], "en": [{ "platform": "spotify", "status": "unklar", "url": null, "hours": null, "checked": null }] },
+      "confidence": 0.9
+    },
+    {
+      "id": "bregman-im-grunde-gut",
+      "title": "Humankind: A Hopeful History", "title_de": "Im Grunde gut. Eine neue Geschichte der Menschheit", "original_title": "De meeste mensen deugen",
+      "authors": ["Rutger Bregman"], "year": 2019, "year_de": 2020, "isbn": [], "cover": null,
+      "summary": "Stellt das pessimistische Menschenbild in Frage und prüft berühmte Experimente und Geschichten neu. Kommt zum Schluss, dass Menschen im Kern eher kooperativ sind.",
+      "context": "Populärer Gegenentwurf zum Hobbes’schen Menschenbild; viel diskutiert, einzelne Deutungen umstritten.",
+      "categories": ["Psychologie", "Geschichte"], "tags": ["Menschenbild", "Sachbuch"],
+      "recommendations": [{ "source_id": "startliste", "type": "eigener_vorschlag", "person": "Claude (Startliste)", "episode_title": null, "episode_url": null, "date": "2026-12-01" }],
+      "listen": { "de": [{ "platform": "spotify", "status": "unklar", "url": null, "hours": null, "checked": null }], "en": [{ "platform": "spotify", "status": "unklar", "url": null, "hours": null, "checked": null }] },
+      "confidence": 0.8
+    },
+    {
+      "id": "graeber-wengrow-anfaenge",
+      "title": "The Dawn of Everything", "title_de": "Anfänge. Eine neue Geschichte der Menschheit", "original_title": "The Dawn of Everything",
+      "authors": ["David Graeber", "David Wengrow"], "year": 2021, "year_de": 2022, "isbn": [], "cover": null,
+      "summary": "Zeigt anhand archäologischer Funde, dass frühe Gesellschaften viel vielfältiger organisiert waren als angenommen. Hinterfragt die Vorstellung, Ungleichheit sei die zwangsläufige Folge von Ackerbau und Städten.",
+      "context": "Viel beachteter Versuch, die große Erzählung der Menschheitsgeschichte neu zu schreiben.",
+      "categories": ["Geschichte", "Soziologie"], "tags": ["Archäologie", "Ungleichheit"],
+      "recommendations": [{ "source_id": "startliste", "type": "eigener_vorschlag", "person": "Claude (Startliste)", "episode_title": null, "episode_url": null, "date": "2026-12-01" }],
+      "listen": { "de": [{ "platform": "spotify", "status": "unklar", "url": null, "hours": null, "checked": null }], "en": [{ "platform": "spotify", "status": "unklar", "url": null, "hours": null, "checked": null }] },
+      "confidence": 0.8
+    }
+  ]
+}

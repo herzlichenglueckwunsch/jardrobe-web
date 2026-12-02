@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Buchvorschläge</title>
+<meta name="description" content="Buchempfehlungen aus Podcasts und Listen: täglicher Vorschlag, Archiv zum Durchswipen, Merklisten und Lesestatus.">
+<meta name="theme-color" content="#000000">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="kopf">
+    <a class="marke" href="#vorschlag">Buchvorschläge</a>
+    <nav class="nav" aria-label="Bereiche">
+      <a href="#vorschlag" data-r="vorschlag">Vorschlag</a>
+      <a href="#uebersicht" data-r="uebersicht">Übersicht</a>
+      <a href="#listen" data-r="listen">Listen</a>
+      <a href="#einstellungen" data-r="einstellungen">Einstellungen</a>
+    </nav>
+  </header>
+  <div class="demo-hinweis" data-demo hidden></div>
+  <main data-view aria-live="polite"><p class="leer">Lädt …</p></main>
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
+  <noscript><p class="leer">Braucht JavaScript.</p></noscript>
+  <!-- Klassische Skripte (keine Module) -> läuft auch per Doppelklick ohne Server (file://) -->
+  <script src="daten.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
